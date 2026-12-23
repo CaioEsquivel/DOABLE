@@ -5,13 +5,13 @@ export const Grain = () => (
     {/* clareia as áreas pretas */}
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[9999] opacity-[0.14] mix-blend-screen"
+      className="pointer-events-none fixed inset-0 z-9999 opacity-[0.14] mix-blend-screen"
       style={{ backgroundImage: noise }}
     />
     {/* escurece as áreas claras */}
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[9999] opacity-30 mix-blend-multiply"
+      className="pointer-events-none fixed inset-0 z-9999 opacity-30 mix-blend-multiply"
       style={{ backgroundImage: noise }}
     />
   </>

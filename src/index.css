@@ -1,2 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Ruslan+Display&family=Yeseva+One&display=swap');
 @import "tailwindcss";
+@theme {
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Special Elite', monospace;
+  --font-marker: 'Permanent Marker', cursive;
+}

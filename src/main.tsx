@@ -1,20 +1,27 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource/anton'
+import '@fontsource/special-elite'
+import '@fontsource/permanent-marker'
 import './index.css'
+import { Navigate } from "react-router-dom";
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 import { AuthPage } from './pages/Auth'
-import { LoginPage } from './components/LoginPage'
-import { RegisterPage } from './components/RegisterPage'
+import { LoginForm } from './components/LoginForm'
+import { RegisterForm } from './components/RegisterForm'
+import { VerifyEmail } from './components/VerifyEmail'
 
 const router = createBrowserRouter([
   {
     path:"/auth",
     element: <AuthPage/>,
     children:[
-      {path:"register", element:<RegisterPage/>},
-      {path:"login", element:<LoginPage/>}
+      { index: true, element: <Navigate to="login" replace /> },
+      {path:"register", element:<RegisterForm/>},
+      {path:"login", element:<LoginForm/>},
+      {path:"verify-email", element:<VerifyEmail/>}
     ]
   }
 ])
