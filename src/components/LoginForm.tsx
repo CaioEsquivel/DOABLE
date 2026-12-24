@@ -1,6 +1,10 @@
 
 import { MoveRight } from "lucide-react"
+<<<<<<< HEAD
 import { Link, useNavigate  } from "react-router-dom"
+=======
+import { Link } from "react-router-dom"
+>>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -18,8 +22,11 @@ export const LoginForm = () =>{
     const [resendCooldown, setResendCooldown] = useState(0);
     const [loginEmail, setLoginEmail] = useState('');
 
+<<<<<<< HEAD
     const navigate = useNavigate()
 
+=======
+>>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
     useEffect(() => {
         if (resendCooldown === 0) return
 
@@ -67,7 +74,10 @@ export const LoginForm = () =>{
                 }),
             });
             const answer = await result.json()
+<<<<<<< HEAD
             navigate("/")
+=======
+>>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
             if(!result.ok){
                 setApiError(answer.error)
                 setCanResendVerification(answer.code === 'EMAIL_NOT_VERIFIED')
