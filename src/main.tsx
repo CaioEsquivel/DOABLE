@@ -12,8 +12,11 @@ import { AuthPage } from './pages/Auth'
 import { LoginForm } from './components/LoginForm'
 import { RegisterForm } from './components/RegisterForm'
 import { VerifyEmail } from './components/VerifyEmail'
+import { UserProvider } from './contexts/AuthContext'
+import { Index } from './pages/Index'
 
 const router = createBrowserRouter([
+  { path: "/", element: <Index /> },
   {
     path:"/auth",
     element: <AuthPage/>,
@@ -28,6 +31,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <UserProvider>
+      <RouterProvider router={router} />
+    </UserProvider>
   </StrictMode>,
 )

@@ -1,15 +1,11 @@
-
 import { MoveRight } from "lucide-react"
-<<<<<<< HEAD
 import { Link, useNavigate  } from "react-router-dom"
-=======
-import { Link } from "react-router-dom"
->>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useEffect, useState } from "react";
 import { Loader } from "./Loader";
+import { useUser, type User } from "../contexts/AuthContext";
 const API_URL = import.meta.env.VITE_API_URL;
 
 
@@ -22,11 +18,9 @@ export const LoginForm = () =>{
     const [resendCooldown, setResendCooldown] = useState(0);
     const [loginEmail, setLoginEmail] = useState('');
 
-<<<<<<< HEAD
     const navigate = useNavigate()
+    const { setUser, isLoading: isSessionLoading } = useUser()
 
-=======
->>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
     useEffect(() => {
         if (resendCooldown === 0) return
 
@@ -64,6 +58,7 @@ export const LoginForm = () =>{
             
             const result = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -74,10 +69,6 @@ export const LoginForm = () =>{
                 }),
             });
             const answer = await result.json()
-<<<<<<< HEAD
-            navigate("/")
-=======
->>>>>>> c689a3deaa61adc1b74f37dad7f887b3eef50a90
             if(!result.ok){
                 setApiError(answer.error)
                 setCanResendVerification(answer.code === 'EMAIL_NOT_VERIFIED')
@@ -85,9 +76,11 @@ export const LoginForm = () =>{
                 
                 return
             } 
+            setUser(answer as User)
+            navigate("/")
 
         } catch {
-            setApiError("Não foi possível conectar ao servidor.")
+            setApiError("Não foi possível conectar ao servidor. Verifique se a API está publicada e ativa.")
             
         } finally{
             setIsLoading(false)
@@ -105,6 +98,7 @@ export const LoginForm = () =>{
         try {
             const result = await fetch(`${API_URL}/auth/resend-verification`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({email: loginEmail}),
             })
@@ -196,7 +190,7 @@ export const LoginForm = () =>{
                     )}
                     {resendFeedback && <p className="font-body text-sm" role="status">{resendFeedback}</p>}
 
-                    <button className="border-2  hover:bg-yellow-400 hover:shadow-[10px_10px_0_#0A0A0A] transition-all duration-200 cursor-pointer p-2.5 shadow-[5px_5px_0_#0A0A0A] w-full  bg-yellow-300 font-display text-2xl flex justify-between items-center"  >
+                    <button disabled={isLoading || isSessionLoading} className="border-2 hover:bg-yellow-400 hover:shadow-[10px_10px_0_#0A0A0A] transition-all duration-200 cursor-pointer p-2.5 shadow-[5px_5px_0_#0A0A0A] w-full bg-yellow-300 font-display text-2xl flex justify-between items-center disabled:cursor-not-allowed disabled:opacity-60">
                         <span>ENTRAR</span> 
                         <MoveRight color="#000000" size="28px" />
                     </button>
