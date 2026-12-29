@@ -38,7 +38,7 @@ export const AuthPage = () => {
         size={ransomSize}
         className="relative flex-1 justify-center"
       />
-      <Hazard />
+      <Hazard height={30} className="z-20 w-full" />
     </div>
  
     <Paper className="flex flex-1 items-center justify-center p-12">

@@ -1,4 +1,4 @@
-export const Hazard = ({ height = 24, className = '' }) => (
+export const Hazard = ({ height = 28, className = '' }) => (
   <div
     aria-hidden="true"
     className={`absolute inset-x-0 bottom-0 ${className}`}
